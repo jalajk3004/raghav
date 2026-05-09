@@ -2,9 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useCart } from "@/context/CartContext";
+import { useState, useEffect } from "react";
 
 export default function Header() {
   const pathname = usePathname();
+  const { cartCount } = useCart();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const isActive = (path: string) => {
     return pathname === path 
@@ -53,11 +61,16 @@ export default function Header() {
           </Link>
         </div>
         <div className="flex items-center gap-gutter text-primary-fixed">
-          <button className="hover:text-primary-container transition-all duration-300 active:scale-95 flex items-center justify-center p-2 rounded-full hover:bg-white/5">
+          <Link href="/checkout" className="relative hover:text-primary-container transition-all duration-300 active:scale-95 flex items-center justify-center p-2 rounded-full hover:bg-white/5">
             <span className="material-symbols-outlined" data-icon="shopping_cart">
               shopping_cart
             </span>
-          </button>
+            {mounted && cartCount > 0 && (
+              <span className="absolute top-0 right-0 bg-primary-container text-[#0A0A0A] text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center translate-x-1 -translate-y-1">
+                {cartCount}
+              </span>
+            )}
+          </Link>
           <button className="hover:text-primary-container transition-all duration-300 active:scale-95 flex items-center justify-center p-2 rounded-full hover:bg-white/5">
             <span className="material-symbols-outlined" data-icon="account_circle">
               account_circle

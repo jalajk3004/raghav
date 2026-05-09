@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { products } from "@/data/products";
 import Link from "next/link";
+import AddToCartButton from "@/components/AddToCartButton";
 
 export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -45,10 +46,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
             </p>
           </div>
           
-          <button className="w-full md:w-auto bg-primary-container text-[#0A0A0A] font-cta text-cta py-4 px-12 rounded-DEFAULT hover:shadow-[0_0_20px_rgba(204,255,0,0.4)] transition-all duration-300 active:scale-95 uppercase tracking-widest flex items-center justify-center gap-3">
-            <span className="material-symbols-outlined">shopping_cart</span>
-            Add to Cart
-          </button>
+          <AddToCartButton product={product} />
         </div>
       </div>
     </div>
